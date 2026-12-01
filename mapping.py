@@ -7,7 +7,11 @@ from typing import Any
 import folium
 import pandas as pd
 
-from modules.georef import UAVTelemetry, haversine_distance_m
+try:
+    from modules.georef import UAVTelemetry, haversine_distance_m
+except (ImportError, ModuleNotFoundError):
+    from georef import UAVTelemetry, haversine_distance_m
+    
 
 # Hardcoded critical disaster-response facilities in the operational sector (Aluva/Kochi corridor)
 CRITICAL_FACILITIES: list[dict[str, Any]] = [
