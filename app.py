@@ -2,24 +2,45 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import streamlit as st
 from PIL import Image
 from streamlit_folium import st_folium
 
-from modules.agents import run_agentic_pipeline
-from modules.georef import (
-    UAVTelemetry,
-    dataframe_to_csv_bytes,
-    dataframe_to_geojson_str,
-    evaluate_positional_accuracy,
-    georeference_detections,
-)
-from modules.mapping import build_mission_map, compute_spatial_context
-from modules.vision import load_yolo_model, run_edge_detection
-
 APP_DIR = Path(__file__).resolve().parent
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
+
+_USE_MODULES_PKG = all(
+    (APP_DIR / "modules" / name).exists()
+    for name in ("agents.py", "georef.py", "mapping.py", "vision.py")
+)
+
+if _USE_MODULES_PKG:
+    from modules.agents import run_agentic_pipeline
+    from modules.georef import (
+        UAVTelemetry,
+        dataframe_to_csv_bytes,
+        dataframe_to_geojson_str,
+        evaluate_positional_accuracy,
+        georeference_detections,
+    )
+    from modules.mapping import build_mission_map, compute_spatial_context
+    from modules.vision import load_yolo_model, run_edge_detection
+else:
+    from agents import run_agentic_pipeline
+    from georef import (
+        UAVTelemetry,
+        dataframe_to_csv_bytes,
+        dataframe_to_geojson_str,
+        evaluate_positional_accuracy,
+        georeference_detections,
+    )
+    from mapping import build_mission_map, compute_spatial_context
+    from vision import load_yolo_model, run_edge_detection
+
 DEFAULT_SAMPLE_IMAGE = APP_DIR / "flood_sample.jpg"
 
 st.set_page_config(
