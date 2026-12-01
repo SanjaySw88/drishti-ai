@@ -7,8 +7,10 @@ from typing import Any
 
 import pandas as pd
 
-from modules.georef import UAVTelemetry
-
+try:
+    from modules.georef import UAVTelemetry
+except (ImportError, ModuleNotFoundError):
+    from georef import UAVTelemetry
 
 def _build_situation_brief(
     df: pd.DataFrame,
